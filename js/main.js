@@ -161,7 +161,8 @@
   /* ---------------- metal choreography per section ---------------- */
   const mob = () => mobileQ.matches;
   const STATES = {
-    hero:     () => mob() ? { x: 0, y: 0.5, s: 0.82, amp: 0.15, freq: 0.75, op: 1, speed: 1 } : { x: -0.46, y: 0.02, s: 1, amp: 0.15, freq: 0.75, op: 1, speed: 1 },
+    // on squat mobile/tablet screens the hero copy takes most of the height, so shrink the metal and push it up
+    hero:     () => mob() ? { x: 0, y: innerHeight / innerWidth < 1.6 ? 0.62 : 0.5, s: 0.82 * Math.min(1, (innerHeight / innerWidth) / 1.9), amp: 0.15, freq: 0.75, op: 1, speed: 1 } : { x: -0.46, y: 0.02, s: 1, amp: 0.15, freq: 0.75, op: 1, speed: 1 },
     about:    () => mob() ? { x: -0.5, y: 0.55, s: 0.5, amp: 0.17, freq: 0.9, op: 0.4, speed: 0.8 } : { x: -0.66, y: 0.18, s: 0.62, amp: 0.17, freq: 0.9, op: 0.42, speed: 0.8 },
     work:     () => ({ x: 0, y: 0.1, s: 0.7, amp: 0.1, freq: 0.6, op: 0.18, speed: 0.6 }),
     services: () => ({ x: 0, y: 0, s: 0.6, amp: 0.1, freq: 0.6, op: 0, speed: 0.4 }),
