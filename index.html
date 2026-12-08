@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>أيمن اليوسفي | نصنع تجارب رقمية تتجاوز المألوف</title>
+  <meta name="description" content="أيمن اليوسفي: تصميم المواقع، تطوير التجارب الرقمية، حلول الذكاء الاصطناعي وتطوير الأنظمة الذكية.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="أيمن اليوسفي | نصنع تجارب رقمية تتجاوز المألوف">
+  <meta property="og:description" content="تصميم المواقع، تطوير التجارب الرقمية، حلول الذكاء الاصطناعي وتطوير الأنظمة الذكية.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>html{background:#0b0b0c}body{background:transparent;color:#f1ede4;margin:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // shared state: main.js writes, metal.js reads every frame
+    window.METAL_STATE = { x: -0.42, y: 0, s: 0, amp: 0.15, freq: 0.75, op: 1, speed: 1 };
+    window.SITE_CONFIG = {
+      email: "",      // ضع بريدك هنا، مثال: name@domain.com
+      whatsapp: ""    // رقم واتساب بالصيغة الدولية بدون + أو أصفار، مثال: 9665XXXXXXXX
+    };
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <p class="loader__name"><span>أيمن</span> <span>اليوسفي</span></p>
+      <p class="loader__tag">نصنع تجارب رقمية تتجاوز المألوف</p>
+    </div>
+    <div class="loader__foot">
+      <span class="loader__count" id="loaderCount">٠</span>
+      <span class="loader__bar"><i id="loaderBar"></i></span>
+    </div>
+  </div>
+
+  <!-- Stage -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas id="metal" aria-hidden="true"></canvas>
+  <div class="metal-fallback" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em class="cursor__label"></em></span></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="أيمن اليوسفي، العودة للأعلى">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafaf8"/><stop offset=".45" stop-color="#a9adb4"/><stop offset=".55" stop-color="#6f747c"/><stop offset="1" stop-color="#e4e6ea"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="none" stroke="url(#mg)" stroke-width="1.2"/><path d="M12 26c4-1 7-5 8-12 1 7 4 11 8 12" fill="none" stroke="url(#mg)" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="30" r="1.6" fill="url(#mg)"/></svg>
+      <span>أيمن اليوسفي</span>
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <a href="#about" data-roll><span data-text="من أنا">من أنا</span></a>
+      <a href="#work" data-roll><span data-text="الأعمال">الأعمال</span></a>
+      <a href="#services" data-roll><span data-text="الخدمات">الخدمات</span></a>
+      <a href="#process" data-roll><span data-text="المنهجية">المنهجية</span></a>
+    </nav>
+    <div class="nav__meta">
+      <span class="nav__index" aria-hidden="true"><b id="navIdx">٠٠</b><i></i><span id="navLabel">البداية</span></span>
+      <a class="btn-metal btn-metal--sm magnetic" href="#contact"><span>تواصل</span></a>
+      <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links" aria-label="قائمة الجوال">
+      <a href="#about"><small>٠١</small>من أنا</a>
+      <a href="#work"><small>٠٢</small>الأعمال</a>
+      <a href="#services"><small>٠٣</small>الخدمات</a>
+      <a href="#process"><small>٠٤</small>المنهجية</a>
+      <a href="#contact"><small>٠٥</small>تواصل</a>
+    </nav>
+    <p class="menu__foot">نصنع تجارب رقمية تتجاوز المألوف</p>
+  </div>
+
+  <main id="main">
+    <!-- 1 · HERO -->
+    <section class="hero" id="top" data-section="٠٠" data-label="البداية">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow" data-intro><span class="dot"></span>أيمن اليوسفي · تصميم وتطوير تجارب رقمية</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="line__in">نصنع تجارب رقمية</span></span>
+          <span class="line"><span class="line__in">تتجاوز <em class="accent">المألوف</em></span></span>
+        </h1>
+        <p class="hero__sub" data-intro>أصمّم وأطوّر مواقع وتجارب تفاعلية وأنظمة ذكية، يتذكّرها كل من يزورها.</p>
+        <div class="hero__ctas" data-intro>
+          <a class="btn-metal magnetic" href="#work"><span>شاهد الأعمال</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+          <a class="link-roll" href="#contact" data-roll><span data-text="لنبدأ مشروعك">لنبدأ مشروعك</span></a>
+        </div>
+      </div>
+      <div class="hero__foot" data-intro>
+        <a class="scroll-cue" href="#about"><i></i><span>مرّر لتكتشف</span></a>
+        <p class="hero__hint"><span class="pc">حرّك المؤشر، المعدن يستجيب لك</span><span class="touch">المس الشاشة، المعدن يستجيب لك</span></p>
+      </div>
+    </section>
+
+    <!-- 2 · ABOUT -->
+    <section class="about" id="about" data-section="٠١" data-label="من أنا">
+      <div class="wrap">
+        <p class="eyebrow reveal"><span class="num">٠١</span> من أنا</p>
+        <p class="manifesto" id="manifesto">الموقع الجيد لحظة يقرّر فيها الزائر أن يبقى. أعمل حيث يلتقي التصميم بالتقنية، وأعامل كل حركة ومسافة وحرف كجزء من القصة التي يرويها المشروع.</p>
+        <ol class="pillars">
+          <li class="pillar reveal">
+            <span class="pillar__num">١</span>
+            <h3 class="pillar__title">شغف بالإبداع</h3>
+            <p class="pillar__text">أبحث عن الفكرة التي لم تُجرَّب بعد، ثم أختبرها حتى تقنعني قبل أن تقنعك.</p>
+          </li>
+          <li class="pillar reveal">
+            <span class="pillar__num">٢</span>
+            <h3 class="pillar__title">رؤية للمستقبل</h3>
+            <p class="pillar__text">أبني بتقنيات اليوم ما يبقى صالحًا للغد: أداء سريع، وكود نظيف، وذكاء اصطناعي في مكانه الصحيح.</p>
+          </li>
+          <li class="pillar reveal">
+            <span class="pillar__num">٣</span>
+            <h3 class="pillar__title">اهتمام بأدق التفاصيل</h3>
+            <p class="pillar__text">منحنى حركة، ومسافة بين سطرين، ولحظة تحميل. التفاصيل الصغيرة تصنع الانطباع الكبير.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3 · WORK -->
+    <section class="work" id="work" data-section="٠٢" data-label="الأعمال">
+      <div class="work__pin">
+        <div class="work__track" id="workTrack">
+          <header class="work__intro">
+            <p class="eyebrow"><span class="num">٠٢</span> أعمال مختارة</p>
+            <h2 class="work__title">أعمال<br><em class="accent">مختارة</em></h2>
+            <p class="work__note">نماذج تصميم تفاعلية استعراضية أنجزتها لاستكشاف أفكار في خمسة قطاعات. ليست مشاريع لعملاء حقيقيين.</p>
+            <p class="work__drag"><i></i>استمر بالتمرير</p>
+          </header>
+          <!-- frames injected by main.js -->
+        </div>
+        <div class="work__progress" aria-hidden="true"><i id="workBar"></i></div>
+      </div>
+    </section>
+
+    <!-- 4 · SERVICES (ivory) -->
+    <section class="services" id="services" data-section="٠٣" data-label="الخدمات">
+      <div class="services__panel" id="servicesPanel">
+        <div class="wrap">
+          <div class="services__head">
+            <p class="eyebrow eyebrow--dark reveal"><span class="num">٠٣</span> الخدمات</p>
+            <h2 class="services__title reveal">ما الذي <em class="accent accent--dark">أصنعه</em></h2>
+          </div>
+          <ul class="svc" id="svcList">
+            <li class="svc__row reveal">
+              <button class="svc__btn" aria-expanded="false">
+                <span class="svc__num">٠١</span><span class="svc__name">تصميم المواقع</span>
+                <span class="svc__icon" aria-hidden="true"><i></i><i></i></span>
+              </button>
+              <div class="svc__body"><div>
+                <p>واجهات مخصّصة بهوية واضحة، تُصمَّم للجوال أولًا وتُختبر على كل شاشة.</p>
+                <p class="svc__tags">هوية الواجهة · تجربة المستخدم · نماذج تفاعلية · أنظمة تصميم</p>
+              </div></div>
+            </li>
+            <li class="svc__row reveal">
+              <button class="svc__btn" aria-expanded="false">
+                <span class="svc__num">٠٢</span><span class="svc__name">تطوير التجارب الرقمية</span>
+                <span class="svc__icon" aria-hidden="true"><i></i><i></i></span>
+              </button>
+              <div class="svc__body"><div>
+                <p>حركة، وتمرير سينمائي، ومجسمات ثلاثية الأبعاد تعمل بسلاسة داخل المتصفح.</p>
+                <p class="svc__tags">رسوميات ثلاثية الأبعاد · تحريك متقدم · صفحات إطلاق · أداء عالٍ</p>
+              </div></div>
+            </li>
+            <li class="svc__row reveal">
+              <button class="svc__btn" aria-expanded="false">
+                <span class="svc__num">٠٣</span><span class="svc__name">حلول الذكاء الاصطناعي</span>
+                <span class="svc__icon" aria-hidden="true"><i></i><i></i></span>
+              </button>
+              <div class="svc__body"><div>
+                <p>مساعدات ذكية وأتمتة تختصر الوقت وتفهم سياق عملك.</p>
+                <p class="svc__tags">مساعدات محادثة · أتمتة المهام · تحليل البيانات · تكامل النماذج اللغوية</p>
+              </div></div>
+            </li>
+            <li class="svc__row reveal">
+              <button class="svc__btn" aria-expanded="false">
+                <span class="svc__num">٠٤</span><span class="svc__name">تطوير الأنظمة الذكية</span>
+                <span class="svc__icon" aria-hidden="true"><i></i><i></i></span>
+              </button>
+              <div class="svc__body"><div>
+                <p>لوحات تحكم وأنظمة داخلية تجمع بياناتك وتحوّلها إلى قرارات.</p>
+                <p class="svc__tags">لوحات تحكم · أنظمة إدارة · واجهات برمجية · تقارير آلية</p>
+              </div></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · PROCESS -->
+    <section class="process" id="process" data-section="٠٤" data-label="المنهجية">
+      <div class="process__stage">
+        <div class="wrap process__grid">
+          <p class="eyebrow"><span class="num">٠٤</span> منهجية العمل</p>
+          <div class="process__count" aria-hidden="true"><b id="stepNum">٠١</b><span>/ ٠٤</span></div>
+          <div class="process__words" aria-live="polite">
+            <h3 class="process__word is-active">الفكرة</h3>
+            <h3 class="process__word">التصميم</h3>
+            <h3 class="process__word">التطوير</h3>
+            <h3 class="process__word">الإطلاق</h3>
+          </div>
+          <div class="process__texts">
+            <p class="process__text is-active">نبدأ بالسؤال الصحيح: من الزائر، وبماذا يجب أن يشعر، وما الذي سيجعله يعود؟</p>
+            <p class="process__text">نحوّل الفكرة إلى اتجاه بصري ونماذج تفاعلية تراها وتجرّبها قبل كتابة سطر برمجي واحد.</p>
+            <p class="process__text">أبني التجربة بكود نظيف وسريع، وأختبر كل حركة على الجوال والكمبيوتر.</p>
+            <p class="process__text">ننشر، ونقيس، ونحسّن. يوم الإطلاق هو أول يوم في حياة المشروع.</p>
+          </div>
+          <ol class="process__rail" aria-hidden="true">
+            <li class="is-active"><i></i>الفكرة</li><li><i></i>التصميم</li><li><i></i>التطوير</li><li><i></i>الإطلاق</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · CONTACT -->
+    <section class="contact" id="contact" data-section="٠٥" data-label="تواصل">
+      <div class="wrap">
+        <p class="eyebrow reveal"><span class="num">٠٥</span> التواصل</p>
+        <h2 class="contact__title">
+          <span class="line"><span class="line__in">لنعمل معًا</span></span>
+          <span class="line"><span class="line__in">على شيء <em class="accent">استثنائي</em></span></span>
+        </h2>
+        <form class="brief reveal" id="brief" novalidate>
+          <p class="brief__sentence">
+            مرحبًا أيمن، اسمي
+            <label class="field"><span class="sr">الاسم</span><input name="name" autocomplete="name" placeholder="اسمك" required></label>
+            وأبحث عن
+          </p>
+          <div class="chips" role="group" aria-label="نوع المشروع">
+            <button type="button" class="chip" aria-pressed="false">موقع إلكتروني</button>
+            <button type="button" class="chip" aria-pressed="false">تجربة تفاعلية</button>
+            <button type="button" class="chip" aria-pressed="false">حل ذكاء اصطناعي</button>
+            <button type="button" class="chip" aria-pressed="false">نظام ذكي</button>
+          </div>
+          <p class="brief__sentence">
+            الفكرة باختصار:
+            <label class="field field--wide"><span class="sr">نبذة عن الفكرة</span><input name="idea" placeholder="اكتب فكرتك في سطر"></label>
+          </p>
+          <div class="brief__actions">
+            <button class="btn-metal btn-metal--lg magnetic" type="submit"><span>أرسل الفكرة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+            <p class="brief__status" id="briefStatus" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <p>جميع الحقوق محفوظة © 2026 أيمن اليوسفي</p>
+      <a class="link-roll" href="#top" data-roll><span data-text="العودة للأعلى">العودة للأعلى</span></a>
+    </div>
+    <p class="foot__mark" aria-hidden="true">أيمن اليوسفي</p>
+  </footer>
+
+  <!-- Cinema overlay -->
+  <div class="cinema" id="cinema" role="dialog" aria-modal="true" aria-labelledby="cinemaTitle" aria-hidden="true">
+    <video class="cinema__video" id="cinemaVideo" muted loop playsinline></video>
+    <div class="cinema__shade"></div>
+    <div class="cinema__content">
+      <p class="cinema__meta"><span id="cinemaNum">٠١</span> · <span id="cinemaCat"></span> · <span class="tag">مشروع استعراضي</span></p>
+      <h3 class="cinema__title" id="cinemaTitle"></h3>
+      <p class="cinema__lead" id="cinemaLead"></p>
+      <ul class="cinema__list" id="cinemaList"></ul>
+    </div>
+    <div class="cinema__ctrl">
+      <button class="cinema__nav" id="cinemaPrev" aria-label="المشروع السابق"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <button class="cinema__nav" id="cinemaNext" aria-label="المشروع التالي"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+      <button class="cinema__close" id="cinemaClose" aria-label="إغلاق"><span>إغلاق</span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/metal.js" type="module"></script>
+</body>
+</html>
